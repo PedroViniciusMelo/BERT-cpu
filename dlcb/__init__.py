@@ -1,9 +1,9 @@
-"""BERT-cpu: a tiny NumPy-backed BERT-style Transformer encoder.
+"""DL ChalkBoard (dlcb): deep learning from scratch — NumPy only, on any CPU.
 
 """
 
-from bert_cpu.engine import Tensor, cat, ones, randn, set_seed, zeros
-from bert_cpu.nn import (
+from dlcb.engine import Tensor, cat, no_grad, ones, randn, set_seed, zeros
+from dlcb.nn import (
     Dropout,
     Embedding,
     LayerNorm,
@@ -12,8 +12,9 @@ from bert_cpu.nn import (
     Parameter,
     Sequential,
 )
-from bert_cpu.attention import MultiHeadAttention, scaled_dot_product_attention
-from bert_cpu.transformer import (
+from dlcb.conv import AvgPool2d, Conv2d, ConvTranspose2d, Flatten, MaxPool2d
+from dlcb.attention import MultiHeadAttention, scaled_dot_product_attention
+from dlcb.transformer import (
     BERTEmbeddings,
     BERTForMaskedLM,
     BERTModel,
@@ -21,9 +22,9 @@ from bert_cpu.transformer import (
     PositionwiseFeedForward,
     TransformerEncoder,
 )
-from bert_cpu.optim import Adam, Optimizer, SGD
-from bert_cpu.loss import cross_entropy, masked_lm_loss
-from bert_cpu.tokenizer import Tokenizer
+from dlcb.optim import Adam, Optimizer, SGD
+from dlcb.loss import cross_entropy, masked_lm_loss
+from dlcb.tokenizer import Tokenizer
 
 __all__ = [
     "Tensor",
@@ -32,6 +33,7 @@ __all__ = [
     "ones",
     "randn",
     "cat",
+    "no_grad",
     "Module",
     "Parameter",
     "Linear",
@@ -39,6 +41,11 @@ __all__ = [
     "LayerNorm",
     "Dropout",
     "Sequential",
+    "Conv2d",
+    "ConvTranspose2d",
+    "MaxPool2d",
+    "AvgPool2d",
+    "Flatten",
     "scaled_dot_product_attention",
     "MultiHeadAttention",
     "PositionwiseFeedForward",
